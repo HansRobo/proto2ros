@@ -292,7 +292,8 @@ def translate_field(
             descriptor.label != FieldDescriptorProto.LABEL_REPEATED
             and descriptor.type == FieldDescriptorProto.TYPE_MESSAGE
         )
-    elif source.syntax == "proto2":
+    elif source.syntax == "proto2" or not source.syntax:
+        # Treat empty syntax as proto2
         field.annotations["optional"] = descriptor.label != FieldDescriptorProto.LABEL_REPEATED
     else:
         raise ValueError(f"unknown proto syntax: {source.syntax}")
